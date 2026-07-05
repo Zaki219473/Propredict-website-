@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1B5E20"/>
+      <stop offset="100%" stop-color="#0B3D0E"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="40%" cy="40%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0E0E0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer circle -->
+  <circle cx="60" cy="60" r="58" fill="url(#bg)"/>
+  <circle cx="60" cy="60" r="50" fill="#2E7D32"/>
+
+  <!-- Soccer ball -->
+  <circle cx="60" cy="48" r="18" fill="url(#ball)"/>
+  <path d="M 60 48 m -2.5 0 a 2.5 2.5 0 1 0 5 0 a 2.5 2.5 0 1 0 -5 0" fill="#1B5E20"/>
+  <path d="M 60 50 L 60 58 M 54 52 L 58 48 M 66 52 L 62 48 M 54 62 L 58 66 M 66 62 L 62 66"
+        stroke="#1B5E20" stroke-width="1.4" fill="none"/>
+
+  <!-- AI spark / card -->
+  <path d="M 36 84 L 84 84 L 90 96 L 30 96 Z" fill="#FFFFFF"/>
+  <path d="M 46 90 L 60 80 L 74 90 L 60 84 Z" fill="#FFB300"/>
+  <path d="M 56 86 L 64 86 L 64 94 L 56 94 Z" fill="#1B5E20"/>
+
+  <!-- Tiny AI text dot -->
+  <circle cx="60" cy="72" r="2" fill="#FFFFFF" opacity="0.9"/>
+</svg>

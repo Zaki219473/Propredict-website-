@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ProPredict AI - Football match analytics & probabilities. Statistical estimates, not betting tips." />
+  <meta name="theme-color" content="#1B5E20" />
+  <meta property="og:title" content="ProPredict AI - Football Analytics" />
+  <meta property="og:description" content="AI-powered football match probabilities. Statistical estimates based on historical data, recent form and head-to-head records." />
+  <meta property="og:type" content="website" />
+  <title>ProPredict AI — Football Analytics</title>
+
+  <!-- Tailwind via CDN (no build step required) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  '#E8F5E9',
+              100: '#C8E6C9',
+              300: '#81C784',
+              500: '#2E7D32',
+              700: '#1B5E20',
+              900: '#0B3D0E'
+            },
+            accent: {
+              blue: '#1E88E5',
+              amber: '#FFB300',
+              red:   '#E53935'
+            }
+          },
+          fontFamily: {
+            sans: ['system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Inter font + Arabic support -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- QR Code generator -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
+
+  <!-- ============== NAVBAR ============== -->
+  <nav class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <img src="assets/logo.svg" alt="ProPredict AI" class="w-9 h-9 group-hover:scale-110 transition-transform" />
+          <span class="font-bold text-lg">ProPredict <span class="text-brand-500">AI</span></span>
+        </a>
+
+        <!-- Desktop menu -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+          <a href="#screenshots" class="nav-link" data-i18n="nav_screenshots">Screenshots</a>
+          <a href="#how" class="nav-link" data-i18n="nav_how">How it works</a>
+          <a href="#download" class="nav-link" data-i18n="nav_download">Download</a>
+          <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+        </div>
+
+        <!-- Right controls -->
+        <div class="flex items-center gap-2">
+          <!-- Language switcher -->
+          <div class="relative">
+            <button id="langBtn" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center gap-1.5 text-sm font-medium">
+              <i class="fa-solid fa-globe"></i>
+              <span id="langLabel">EN</span>
+              <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+            <div id="langMenu" class="hidden absolute right-0 mt-2 w-36 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl overflow-hidden">
+              <button data-lang="en" class="lang-option">🇬🇧 English</button>
+              <button data-lang="fr" class="lang-option">🇫🇷 Français</button>
+              <button data-lang="ar" class="lang-option">🇸🇦 العربية</button>
+            </div>
+          </div>
+
+          <!-- Theme toggle -->
+          <button id="themeBtn" class="w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center">
+            <i class="fa-solid fa-moon dark:hidden"></i>
+            <i class="fa-solid fa-sun hidden dark:inline"></i>
+          </button>
+
+          <!-- Mobile menu -->
+          <button id="menuBtn" class="md:hidden w-9 h-9 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile menu drawer -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 flex flex-col gap-2">
+        <a href="#features" class="nav-link" data-i18n="nav_features">Features</a>
+        <a href="#screenshots" class="nav-link" data-i18n="nav_screenshots">Screenshots</a>
+        <a href="#how" class="nav-link" data-i18n="nav_how">How it works</a>
+        <a href="#download" class="nav-link" data-i18n="nav_download">Download</a>
+        <a href="#about" class="nav-link" data-i18n="nav_about">About</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============== HERO ============== -->
+  <section id="home" class="relative overflow-hidden">
+    <!-- Background gradient -->
+    <div class="absolute inset-0 bg-gradient-to-br from-brand-700 via-brand-500 to-brand-900"></div>
+    <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.2) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.15) 0%, transparent 50%);"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 md:py-28">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="text-white" data-aos="fade-up">
+          <span class="inline-block px-4 py-1.5 bg-white/15 backdrop-blur rounded-full text-sm font-medium mb-6" data-i18n="hero_badge">
+            ⚽ Football Analytics · Powered by Statistics
+          </span>
+          <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
+            <span data-i18n="hero_title_1">ProPredict</span>
+            <span class="text-accent-amber" data-i18n="hero_title_2">AI</span>
+          </h1>
+          <p class="text-lg md:text-xl text-white/90 mb-8 leading-relaxed" data-i18n="hero_subtitle">
+            Statistical probabilities for football matches, powered by Poisson distribution,
+            Elo ratings, and recent form data. Transparent. Educational. <strong>Not</strong> a betting tipster.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a href="#download" class="px-7 py-3.5 bg-white text-brand-700 rounded-xl font-semibold hover:bg-brand-50 transition shadow-lg hover:shadow-xl hover:-translate-y-0.5">
+              <i class="fa-solid fa-download mr-2"></i>
+              <span data-i18n="hero_cta">Download APK</span>
+            </a>
+            <a href="#features" class="px-7 py-3.5 bg-white/10 backdrop-blur text-white border border-white/30 rounded-xl font-semibold hover:bg-white/20 transition">
+              <span data-i18n="hero_cta_2">Learn more</span>
+              <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+
+          <div class="mt-10 flex items-center gap-6 text-white/80 text-sm">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-accent-amber"></i>
+              <span data-i18n="hero_pill_1">No tracking</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-accent-amber"></i>
+              <span data-i18n="hero_pill_2">Lightweight</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-language text-accent-amber"></i>
+              <span data-i18n="hero_pill_3">3 languages</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero visual -->
+        <div class="relative">
+          <div class="relative mx-auto max-w-sm">
+            <!-- Phone frame -->
+            <div class="bg-slate-900 rounded-[3rem] p-3 shadow-2xl">
+              <div class="bg-gradient-to-br from-brand-500 to-brand-700 rounded-[2.5rem] p-6 aspect-[9/19] flex flex-col items-center justify-center text-white relative overflow-hidden">
+                <!-- Decorative dots -->
+                <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle, white 1px, transparent 1px); background-size: 20px 20px;"></div>
+                <img src="assets/logo.svg" alt="Logo" class="w-24 h-24 mb-4 relative z-10 animate-pulse-slow" />
+                <h3 class="text-2xl font-bold relative z-10">ProPredict AI</h3>
+                <p class="text-sm text-white/80 mt-2 text-center relative z-10" data-i18n="hero_card_subtitle">
+                  Match Analytics & Probabilities
+                </p>
+                <div class="mt-6 grid grid-cols-3 gap-2 w-full relative z-10">
+                  <div class="bg-white/15 backdrop-blur rounded-lg p-2 text-center">
+                    <div class="text-xs opacity-70" data-i18n="hero_card_h">H</div>
+                    <div class="font-bold text-xl">47%</div>
+                  </div>
+                  <div class="bg-white/15 backdrop-blur rounded-lg p-2 text-center">
+                    <div class="text-xs opacity-70" data-i18n="hero_card_d">D</div>
+                    <div class="font-bold text-xl">26%</div>
+                  </div>
+                  <div class="bg-white/15 backdrop-blur rounded-lg p-2 text-center">
+                    <div class="text-xs opacity-70" data-i18n="hero_card_a">A</div>
+                    <div class="font-bold text-xl">27%</div>
+                  </div>
+                </div>
+                <div class="mt-4 w-full bg-white/15 backdrop-blur rounded-lg p-2 text-center text-xs relative z-10">
+                  <span data-i18n="hero_card_prob">Over 2.5 goals</span>: <strong>62%</strong>
+                </div>
+              </div>
+            </div>
+            <!-- Floating badges -->
+            <div class="absolute -top-4 -right-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-3 animate-float">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900 flex items-center justify-center">
+                  <i class="fa-solid fa-chart-line text-brand-500"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500" data-i18n="hero_badge_1_label">BTTS</div>
+                  <div class="font-bold text-sm">58%</div>
+                </div>
+              </div>
+            </div>
+            <div class="absolute -bottom-4 -left-4 bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-3 animate-float" style="animation-delay: 1.5s;">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-amber-100 dark:bg-amber-900 flex items-center justify-center">
+                  <i class="fa-solid fa-fire text-amber-500"></i>
+                </div>
+                <div>
+                  <div class="text-xs text-slate-500" data-i18n="hero_badge_2_label">Live</div>
+                  <div class="font-bold text-sm" data-i18n="hero_badge_2_value">6 matches</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== DISCLAIMER ============== -->
+  <section class="bg-amber-50 dark:bg-amber-950/30 border-y border-amber-200 dark:border-amber-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full bg-amber-100 dark:bg-amber-900/40 flex items-center justify-center">
+          <i class="fa-solid fa-circle-info text-amber-600 dark:text-amber-400"></i>
+        </div>
+        <p class="text-amber-900 dark:text-amber-200 text-sm md:text-base" data-i18n="disclaimer">
+          <strong>For informational purposes only.</strong> The probabilities shown are statistical estimates
+          based on historical data, recent form and head-to-head records. They are <strong>NOT</strong>
+          guaranteed outcomes. Please bet responsibly.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FEATURES ============== -->
+  <section id="features" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 rounded-full text-sm font-medium mb-4" data-i18n="features_eyebrow">
+          Why ProPredict AI
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4" data-i18n="features_title">
+          Built for football fans who love data
+        </h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="features_subtitle">
+          A transparent, statistical approach to understanding match probabilities — without the hype.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_1_title">Transparent AI model</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_1_desc">
+            Poisson distribution + Elo ratings + recent form. See exactly which factors contributed to every probability.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
+            <i class="fa-solid fa-futbol"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_2_title">Live & upcoming matches</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_2_desc">
+            Track live scores, browse upcoming fixtures across top leagues, and dive into detailed match analysis.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300">
+            <i class="fa-solid fa-chart-pie"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_3_title">Smart probabilities</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_3_desc">
+            1X2, Over/Under 2.5, Both Teams To Score, expected goals, and most likely scoreline.
+          </p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300">
+            <i class="fa-solid fa-table-list"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_4_title">League standings & stats</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_4_desc">
+            Full standings, top scorers, head-to-head records, injuries and suspensions — all in one place.
+          </p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-rose-100 dark:bg-rose-900/40 text-rose-700 dark:text-rose-300">
+            <i class="fa-solid fa-language"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_5_title">Tri-lingual</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_5_desc">
+            Full support for English, French, and Arabic with proper RTL layout. Switch instantly in settings.
+          </p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feature-icon bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <i class="fa-solid fa-moon"></i>
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="feat_6_title">Light & dark themes</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="feat_6_desc">
+            Material Design 3 with full dark mode support. Beautiful on OLED screens, easy on the eyes.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== SCREENSHOTS ============== -->
+  <section id="screenshots" class="py-20 md:py-28 bg-slate-100 dark:bg-slate-900/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 rounded-full text-sm font-medium mb-4" data-i18n="ss_eyebrow">
+          Screenshots
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4" data-i18n="ss_title">
+          A clean, modern interface
+        </h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto" data-i18n="ss_subtitle">
+          Designed mobile-first for the best experience on any device.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <!-- 4 mockups -->
+        <div class="phone-mockup">
+          <div class="phone-mockup-screen bg-gradient-to-br from-brand-500 to-brand-700">
+            <div class="text-white text-center p-4">
+              <div class="text-xs opacity-70 mb-1">Premier League</div>
+              <div class="font-bold text-sm mb-2">Man City vs Liverpool</div>
+              <div class="text-3xl font-extrabold">2 — 1</div>
+              <div class="text-xs mt-1">72'</div>
+            </div>
+          </div>
+          <p class="phone-mockup-label" data-i18n="ss_1">Live match</p>
+        </div>
+
+        <div class="phone-mockup">
+          <div class="phone-mockup-screen bg-white dark:bg-slate-800">
+            <div class="p-3">
+              <div class="text-xs text-slate-500 mb-2" data-i18n="ss_2_title">Probability</div>
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs"><span>Home</span><strong>47%</strong></div>
+                <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-brand-500" style="width: 47%"></div>
+                </div>
+                <div class="flex justify-between text-xs"><span>Draw</span><strong>26%</strong></div>
+                <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-amber-400" style="width: 26%"></div>
+                </div>
+                <div class="flex justify-between text-xs"><span>Away</span><strong>27%</strong></div>
+                <div class="h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                  <div class="h-full bg-blue-500" style="width: 27%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="phone-mockup-label" data-i18n="ss_3">Analysis</p>
+        </div>
+
+        <div class="phone-mockup">
+          <div class="phone-mockup-screen bg-white dark:bg-slate-800">
+            <div class="p-3">
+              <div class="text-xs text-slate-500 mb-2" data-i18n="ss_4_title">Standings</div>
+              <div class="space-y-1 text-xs">
+                <div class="flex justify-between"><span>1. Man City</span><strong>68</strong></div>
+                <div class="flex justify-between"><span>2. Liverpool</span><strong>64</strong></div>
+                <div class="flex justify-between"><span>3. Arsenal</span><strong>60</strong></div>
+                <div class="flex justify-between"><span>4. Chelsea</span><strong>55</strong></div>
+              </div>
+            </div>
+          </div>
+          <p class="phone-mockup-label" data-i18n="ss_5">Standings</p>
+        </div>
+
+        <div class="phone-mockup">
+          <div class="phone-mockup-screen bg-white dark:bg-slate-800">
+            <div class="p-3">
+              <div class="text-xs text-slate-500 mb-2" data-i18n="ss_6_title">Settings</div>
+              <div class="space-y-1 text-xs">
+                <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded">🌐 English</div>
+                <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded">🌙 Dark</div>
+                <div class="bg-slate-100 dark:bg-slate-700 p-2 rounded">📊 Live data</div>
+              </div>
+            </div>
+          </div>
+          <p class="phone-mockup-label" data-i18n="ss_7">Settings</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== HOW IT WORKS ============== -->
+  <section id="how" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <span class="inline-block px-4 py-1.5 bg-brand-100 dark:bg-brand-900/40 text-brand-700 dark:text-brand-300 rounded-full text-sm font-medium mb-4" data-i18n="how_eyebrow">
+          How it works
+        </span>
+        <h2 class="text-3xl md:text-5xl font-extrabold mb-4" data-i18n="how_title">
+          Three steps to get started
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6 md:gap-8">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="step_1_title">Download the APK</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="step_1_desc">
+            Tap the download button below or scan the QR code from your phone. The APK is around 8 MB.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="step_2_title">Allow installation</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="step_2_desc">
+            On Android, allow your browser to install unknown apps (one-time setting). Then install and open.
+          </p>
+        </div>
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="step_3_title">Explore the data</h3>
+          <p class="text-slate-600 dark:text-slate-400" data-i18n="step_3_desc">
+            Browse matches, view probabilities, and switch between English, French and Arabic anytime.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== DOWNLOAD ============== -->
+  <section id="download" class="py-20 md:py-28 bg-gradient-to-br from-brand-700 via-brand-500 to-brand-900 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <span class="inline-block px-4 py-1.5 bg-white/15 backdrop-blur rounded-full text-sm font-medium mb-6" data-i18n="dl_eyebrow">
+            🚀 Ready to install
+          </span>
+          <h2 class="text-3xl md:text-5xl font-extrabold mb-4" data-i18n="dl_title">
+            Get ProPredict AI on your phone
+          </h2>
+          <p class="text-lg text-white/90 mb-8" data-i18n="dl_subtitle">
+            Free, lightweight, and respectful of your privacy. No tracking, no ads, no nonsense.
+          </p>
+
+          <!-- Download buttons -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <a id="downloadBtn" href="#" class="px-8 py-4 bg-white text-brand-700 rounded-xl font-bold text-center hover:bg-brand-50 transition shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center justify-center gap-2">
+              <i class="fa-brands fa-android text-xl"></i>
+              <span data-i18n="dl_btn">Download APK</span>
+              <span class="text-xs opacity-70 ml-2" id="apkSize">~8 MB</span>
+            </a>
+            <a href="#" class="px-8 py-4 bg-white/10 backdrop-blur border border-white/30 text-white rounded-xl font-bold text-center hover:bg-white/20 transition flex items-center justify-center gap-2">
+              <i class="fa-brands fa-github"></i>
+              <span data-i18n="dl_btn_2">View source</span>
+            </a>
+          </div>
+
+          <div class="flex items-center gap-6 text-sm text-white/80">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-check-circle text-accent-amber"></i>
+              <span data-i18n="dl_check_1">Android 10+</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-check-circle text-accent-amber"></i>
+              <span data-i18n="dl_check_2">No tracking</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-check-circle text-accent-amber"></i>
+              <span data-i18n="dl_check_3">Open source</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- QR Code -->
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-2xl text-slate-900 dark:text-slate-100 text-center">
+          <p class="text-sm text-slate-500 mb-4" data-i18n="qr_label">
+            📱 Scan with your phone to install
+          </p>
+          <div id="qrcode" class="inline-block p-4 bg-white rounded-2xl"></div>
+          <p class="text-xs text-slate-400 mt-4" id="qrUrl">https://github.com/ArarZaki/ProPredictAI/releases/latest</p>
+          <p class="text-xs text-slate-400 mt-1" data-i18n="qr_hint">
+            Opens the latest release page
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== ABOUT ============== -->
+  <section id="about" class="py-20 md:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mx-auto text-center">
+        <img src="assets/logo.svg" alt="Logo" class="w-24 h-24 mx-auto mb-6" />
+        <h2 class="text-3xl md:text-4xl font-extrabold mb-4" data-i18n="about_title">
+          About ProPredict AI
+        </h2>
+        <p class="text-lg text-slate-600 dark:text-slate-400 mb-8" data-i18n="about_desc">
+          A transparent statistical model for football match probabilities. Built with passion
+          for the beautiful game and respect for the data behind it.
+        </p>
+
+        <div class="grid sm:grid-cols-2 gap-4 text-left">
+          <div class="about-card">
+            <div class="text-xs text-slate-500 mb-1" data-i18n="about_version">Version</div>
+            <div class="font-bold">1.0.0</div>
+          </div>
+          <div class="about-card">
+            <div class="text-xs text-slate-500 mb-1" data-i18n="about_platform">Platform</div>
+            <div class="font-bold">Android 10+</div>
+          </div>
+          <div class="about-card">
+            <div class="text-xs text-slate-500 mb-1" data-i18n="about_license">License</div>
+            <div class="font-bold" data-i18n="about_license_value">All rights reserved</div>
+          </div>
+          <div class="about-card">
+            <div class="text-xs text-slate-500 mb-1" data-i18n="about_made_by">Made by</div>
+            <div class="font-bold">Arar Zaki</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="bg-slate-900 text-slate-300 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-8 mb-8">
+        <div>
+          <div class="flex items-center gap-3 mb-4">
+            <img src="assets/logo.svg" alt="Logo" class="w-8 h-8" />
+            <span class="font-bold text-white">ProPredict <span class="text-brand-300">AI</span></span>
+          </div>
+          <p class="text-sm text-slate-400" data-i18n="footer_tagline">
+            Football analytics & probabilities. Statistical estimates, not betting tips.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-3" data-i18n="footer_links_title">Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#features" class="hover:text-white transition" data-i18n="nav_features">Features</a></li>
+            <li><a href="#download" class="hover:text-white transition" data-i18n="nav_download">Download</a></li>
+            <li><a href="#" class="hover:text-white transition" data-i18n="footer_privacy">Privacy policy</a></li>
+            <li><a href="#" class="hover:text-white transition" data-i18n="footer_terms">Terms of use</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-white mb-3" data-i18n="footer_contact_title">Contact</h4>
+          <ul class="space-y-2 text-sm">
+            <li><i class="fa-brands fa-github mr-2"></i> GitHub</li>
+            <li><i class="fa-brands fa-twitter mr-2"></i> Twitter</li>
+            <li><i class="fa-solid fa-envelope mr-2"></i> support@propredict.app</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-800 text-center text-sm text-slate-400">
+        <p data-i18n="footer_rights">
+          © 2026 All rights reserved – Arar Zaki
+        </p>
+        <p class="mt-1 text-xs" data-i18n="footer_made">
+          Made with <i class="fa-solid fa-heart text-rose-500"></i> by Arar Zaki
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============== TOAST ============== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden">
+    <div class="bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+      <i class="fa-solid fa-circle-check text-green-400"></i>
+      <span id="toastMsg">Copied!</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
